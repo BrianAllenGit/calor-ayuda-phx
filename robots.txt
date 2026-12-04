@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brianallengit.github.io/calor-ayuda-phx/sitemap.xml
+Sitemap: https://camino.earth/calor-ayuda-phx/sitemap.xml
