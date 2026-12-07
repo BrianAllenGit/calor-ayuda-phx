@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKED = "2026-11-27"
 CHECKED_TXT = {"es": "27 de noviembre de 2026", "en": "November 27, 2026"}
 # Sources read after CHECKED: id -> (iso date, es text, en text)
-CHECKED_LATER = {k: ("2026-12-06", "6 de diciembre de 2026", "December 6, 2026") for k in ("des_liheap", "aps_help", "srp_help", "a211_es_home", "a211_en_home")}
+CHECKED_LATER = {k: ("2026-12-06", "6 de diciembre de 2026", "December 6, 2026") for k in ("des_liheap", "aps_help", "srp_help")}
 SITE_URL = "https://camino.earth/calor-ayuda-phx/"
 NAME = "Calor · Ayuda en Phoenix"
 E = html.escape
@@ -45,10 +45,6 @@ COUNTY_ILL_EN = "https://www.maricopa.gov/2457/Signs-of-Heat-Illness"
 COUNTY_HELP_ES = "https://www.maricopa.gov/3958/Recursos-a-Su-Alcance"
 COUNTY_HELP_EN = "https://www.maricopa.gov/2462/Energy-Assistance-Help-for-Seniors"
 DES_LIHEAP = "https://des.az.gov/LIHEAP"
-APS_HELP = "https://www.aps.com/assistance"
-SRP_HELP = "https://www.srpnet.com/customer-service/residential-electric/financial-assistance"
-A211_ES_HOME = "https://es.211arizona.org/"
-A211_EN_HOME = "https://211arizona.org/"
 PHX_HEAT = "https://www.phoenix.gov/administration/departments/heat.html"
 PHX_NEWS = "https://www.phoenix.gov/newsroom/heat-news.html"
 PHX_LIB = "https://www.phoenixpubliclibrary.org/"
@@ -117,16 +113,21 @@ SOURCES = {
 
 SOURCES.update({
     "des_liheap": ("https://des.az.gov/LIHEAP", "DES de Arizona: Programa de Asistencia de Energía para Hogares de Bajos Ingresos, LIHEAP (inglés)", "Arizona DES: Low Income Home Energy Assistance Program (LIHEAP)",
-                   "LINK ONLY. des.az.gov answers automated requests (curl, fetch tool) with HTTP 403, so the page could not be read on 2026-12-06. The address was seen in search results as DES's own LIHEAP page. "
-                   "No phone number, amount, income limit or open/closed status is repeated here. A person should open it in a browser.", "Link only."),
-    "aps_help": ("https://www.aps.com/assistance", "APS: ayuda para pagar la factura de energía (inglés)", "APS: Get Help Paying Your Energy Bill",
-                 "LINK ONLY. HTTP 200 on 2026-12-06; page title \"Get Help Paying Your Energy Bill | APS\". Nothing else repeated.", "Link only."),
-    "srp_help": ("https://www.srpnet.com/customer-service/residential-electric/financial-assistance", "SRP: ayuda financiera (inglés)", "SRP: financial assistance",
-                 "LINK ONLY. HTTP 200 on 2026-12-06; page title \"SRP financial assistance | SRP\". Address taken from the SRP home page. Nothing else repeated.", "Link only."),
-    "a211_es_home": ("https://es.211arizona.org/", "211 Arizona (español)", "211 Arizona (Spanish version)", "LINK ONLY. HTTP 200 on 2026-12-06.", "Link only."),
-    "a211_en_home": ("https://211arizona.org/", "211 Arizona", "211 Arizona", "LINK ONLY. HTTP 200 on 2026-12-06.", "Link only."),
+                   "LINK (government page where the person applies). des.az.gov answers automated requests (curl, fetch tool) with HTTP 403 on 2026-12-06, so a tool could not read it. Facts come from Brian's own screenshot of des.az.gov/LIHEAP taken 2026-12-06: "
+                   "the separate program Power AZ has exhausted its funds and applications after September 21, 2026 are not accepted; the regular LIHEAP section still shows \"Apply for LIHEAP Online\" and says to apply through the A-to-Z portal or a paper form. "
+                   "Income limits, amounts and the list of documents were not visible and are NOT repeated.", "Link only."),
+    "aps_help": ("https://www.aps.com/assistance", "APS: Get Help Paying Your Energy Bill (página leída, sin enlace)", "APS: Get Help Paying Your Energy Bill (page read, not linked)",
+                 "NOT LINKED (company page, not government). Read in full with a fetch tool on 2026-12-06. Facts in our words: Crisis Bill Assistance, up to $1,000, for customers with a temporary financial hardship, through partners (Wildfire, Chicanos Por La Causa, Maricopa County Human Services); "
+                 "Energy Support Program, monthly discount by household income, stated as \"up to 25% or 60%\" (the page does not say which applies to which income); Payment Arrangements, more time to pay a past-due amount while keeping up with current bills; "
+                 "the page also lists LIHEAP as a way to lower energy costs. Income limits are not on the page and are not repeated.", "Facts only, our words. No link."),
+    "srp_help": ("https://www.srpnet.com/customer-service/residential-electric/financial-assistance", "SRP: financial assistance (página leída, sin enlace)", "SRP: financial assistance (page read, not linked)",
+                 "NOT LINKED (company page, not government). Read in full with a fetch tool on 2026-12-06. Facts in our words: payment plans or a bill extension, by phone (602) 236-8888 or SRP My Account; "
+                 "Income-Qualified Discount, a monthly discount of \"$10 or $35\" (\"up to $420 a year\") for customers who meet income guidelines (guidelines not on the page); "
+                 "Customer Resource Counselors who connect people to community agencies, same phone, \"as soon as possible while funding is available\"; "
+                 "Safety Net, a person you choose is alerted if the bill becomes past due. Left out: the July and August 2025 summer pledge (2025 only), prepaid M-Power, energy assessment, small-business and medical items.", "Facts only, our words. No link."),
 })
 
+NOLINK = {"aps_help", "srp_help"}
 SOURCE_ORDER = ["county_es", "county_en", "hrn_map", "phx_news", "phx_heat", "a211_es", "cdc_es", "cdc_en", "niosh_es", "nws_ill", "nws_phx", "heatrisk_es"]
 
 with open(os.path.join(ROOT, "tools", "quotes.json"), encoding="utf-8") as _f:
@@ -190,7 +191,8 @@ def sources(lang, ids):
     for i in ids:
         url, es, en, _f, _t = SOURCES[i]
         iso, d_es, d_en = CHECKED_LATER.get(i, (CHECKED, CHECKED_TXT["es"], CHECKED_TXT["en"]))
-        li.append('<li>%s <span class="chk">(%s <time datetime="%s">%s</time>)</span></li>' % (ext(url, E(es if lang == "es" else en)), chk, iso, d_es if lang == "es" else d_en))
+        label = E(es if lang == "es" else en)
+        li.append('<li>%s <span class="chk">(%s <time datetime="%s">%s</time>)</span></li>' % ((label if i in NOLINK else ext(url, label)), chk, iso, d_es if lang == "es" else d_en))
     return '<div class="src"><h3>%s</h3><ul>%s</ul></div>' % (head, "".join(li))
 
 
@@ -231,18 +233,37 @@ def body(lang):
         "".join('<li><a class="btn secondary" href="#%s-%s">%s</a></li>' % (p, k, E(t)) for k, t in [
             ("fresco", L("Dónde refrescarme", "Where to cool off")), ("211", L("Llamar al 211", "Call 211")),
             ("senales", L("Señales de alerta", "Warning signs")), ("911", L("Golpe de calor: 911", "Heat stroke: 911")),
-            ("luz", L("Ayuda con la factura de luz", "Help with the electric bill"))])))
-    # electric bill help (link only)
-    luz = '<section class="panel card" id="%s-luz" tabindex="-1" aria-labelledby="%s-luz-h"><h2 id="%s-luz-h">%s</h2><p>%s</p><div class="calls">%s%s%s%s%s</div>%s</section>' % (
-        p, p, p, E(L("Ayuda con la factura de luz", "Help with the electric bill")),
-        E(L("¿Te llegó un aviso de corte o no puedes pagar la luz? Pide ayuda en Arizona con estos enlaces oficiales. Los montos y las fechas cambian: confirma en DES si el programa está aceptando solicitudes.",
-            "Got a shutoff notice or cannot pay the electric bill? Ask for help in Arizona through these official links. Amounts and dates change: confirm on the DES page whether the program is taking applications.")),
-        btn(DES_LIHEAP, L("Solicitar ayuda con la luz: DES, LIHEAP (inglés)", "Apply for utility assistance: DES LIHEAP"), "primary", "en" if es else None),
-        btn(APS_HELP, L("Clientes de APS: ayuda con la factura (inglés)", "APS customers: help with your bill"), "secondary", "en" if es else None),
-        btn(SRP_HELP, L("Clientes de SRP: ayuda financiera (inglés)", "SRP customers: financial assistance"), "secondary", "en" if es else None),
-        btn(A211_ES_HOME if es else A211_EN_HOME, L("211 Arizona: otras ayudas (español)", "211 Arizona: other help"), "secondary"),
+            ("luz", L("Ayuda para pagar la luz", "Help paying your power bill"))])))
+    # electric bill help (our own text; one government link)
+    def li(es_t, en_t):
+        return "<li>%s</li>" % E(L(es_t, en_t))
+    luz = ('<section class="panel card" id="%s-luz" tabindex="-1" aria-labelledby="%s-luz-h"><h2 id="%s-luz-h">%s</h2><p>%s</p>'
+           '<h3>%s</h3><p>%s</p><ul>%s%s%s</ul><div class="calls">%s%s</div>'
+           '<h3>%s</h3><ul>%s%s%s</ul><h3>%s</h3><ul>%s%s%s%s</ul><p>%s</p><div class="calls">%s</div>%s</section>') % (
+        p, p, p, E(L("Ayuda para pagar la luz", "Help paying your power bill")),
+        E(L("¿Te llegó un aviso de corte o no puedes pagar la luz? Esto es lo que leímos el 6 de diciembre de 2026. Los montos y las fechas cambian.",
+            "Got a shutoff notice or cannot pay your power bill? This is what we read on December 6, 2026. Amounts and dates change.")),
+        E(L("LIHEAP: ayuda del gobierno para pagar la luz", "LIHEAP: government help paying your power bill")),
+        E(L("LIHEAP es el Programa de Asistencia de Energía para Hogares de Bajos Ingresos. Es para personas con ingresos bajos que tienen dificultad para pagar la energía. En Arizona lo maneja el Departamento de Seguridad Económica (DES).",
+            "LIHEAP is the Low Income Home Energy Assistance Program. It is for people with low income who have trouble paying for energy. In Arizona it is run by the Department of Economic Security (DES).")),
+        li("Cómo solicitar: en línea, por el portal A-to-Z de DES, o con un formulario en papel.", "How to apply: online through the DES A-to-Z portal, or with a paper form."),
+        li("Qué tener a la mano: la página de DES explica qué piden. Léela antes de empezar.", "What to have ready: the DES page explains what they ask for. Read it before you start."),
+        li("Power AZ, otro programa de DES, se quedó sin fondos: no se aceptan solicitudes de Power AZ presentadas después del 21 de septiembre de 2026. La solicitud de LIHEAP en línea sigue en la página de DES.",
+           "Power AZ, a separate DES program, has run out of funds: applications after September 21, 2026 are not accepted. The online LIHEAP application is still on the DES page."),
+        btn(DES_LIHEAP, L("Solicitar LIHEAP en la página de DES (inglés)", "Apply for LIHEAP on the DES page"), "primary", "en" if es else None),
         tel("211", L("Llamar al 2-1-1", "Call 2-1-1"), "call"),
-        sources(lang, ["des_liheap", "aps_help", "srp_help", "a211_es_home" if es else "a211_en_home"]))
+        E(L("Si eres cliente de APS", "If you are an APS customer")),
+        li("Ayuda de crisis: hasta $1,000 para clientes con una dificultad económica temporal, por medio de organizaciones aliadas.", "Crisis bill assistance: up to $1,000 for customers with a temporary financial hardship, through partner organizations."),
+        li("Programa de Apoyo de Energía: un descuento mensual según los ingresos del hogar, de hasta 25% o 60%.", "Energy Support Program: a monthly discount based on household income, up to 25% or 60%."),
+        li("Acuerdo de pago: más tiempo para pagar un saldo vencido mientras sigues al día con las facturas nuevas.", "Payment arrangement: more time to pay a past-due balance while you keep up with new bills."),
+        E(L("Si eres cliente de SRP", "If you are an SRP customer")),
+        li("Plan de pagos o prórroga de la factura: llama al (602) 236-8888 o pídela en tu cuenta en línea de SRP.", "Payment plan or bill extension: call (602) 236-8888 or ask in your SRP online account."),
+        li("Descuento por ingresos: $10 o $35 al mes en la factura de luz, hasta $420 al año, si cumples las reglas de ingresos de SRP.", "Income-qualified discount: $10 or $35 a month off the power bill, up to $420 a year, if you meet SRP's income rules."),
+        li("Consejeros de recursos: te conectan con agencias de la comunidad. Llama pronto, mientras haya fondos, al mismo número.", "Resource counselors: they connect you with community agencies. Call soon, while funding lasts, at the same number."),
+        li("Safety Net: eliges a una persona a la que avisan si tu factura se vence.", "Safety Net: you choose a person who is alerted if your bill becomes past due."),
+        E(L("También puedes llamar al 2-1-1 para que te digan qué otras agencias ayudan con la luz.", "You can also call 2-1-1 to hear which other agencies help with power bills.")),
+        tel("211", L("Llamar al 2-1-1", "Call 2-1-1"), "call"),
+        sources(lang, ["des_liheap", "aps_help", "srp_help"]))
     if OFF:
         out.append(luz)
     # 1. cooling
@@ -420,7 +441,7 @@ def llms():
 - 211 Arizona: dial 2-1-1 or 877-211-8661, daily 9 a.m. to 7 p.m., English and Spanish.
 - Warning signs of heat illness (CDC text, Spanish and English, unchanged) and the heat stroke text with the 911 instruction (NIOSH Spanish, NWS English, unchanged).
 - Heat forecast: NWS Phoenix heat page and HeatRisk.
-- Help with the electric bill: links to the Arizona DES LIHEAP page, APS and SRP assistance pages and 211 Arizona. No amounts or deadlines are repeated; they change, so confirm on the official page (links checked 2026-12-06; the DES page blocks automated checks, so it was not read).
+- Help paying your power bill: our own text on LIHEAP (Arizona DES; one link to the DES application page), that the DES program Power AZ is closed (applications after September 21, 2026 are not accepted), and what APS and SRP offer customers who struggle to pay (read 2026-12-06 from their pages; not linked). Amounts change; see docs/SOURCES.md.
 
 ## Who it is for
 - People in the Phoenix area who need a place to cool off, or who are not sure when heat is an emergency.
