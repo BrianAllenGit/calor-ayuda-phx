@@ -19,43 +19,55 @@ Questions for the reader: natural for Mexican and Central American Spanish reade
 14. Llamar al 211
 15. Señales de alerta
 16. Golpe de calor: 911
-17. Ayuda con la factura de luz
-18. ¿Te llegó un aviso de corte o no puedes pagar la luz? Pide ayuda en Arizona con estos enlaces oficiales. Los montos y las fechas cambian: confirma en DES si el programa está aceptando solicitudes.
-19. Solicitar ayuda con la luz: DES, LIHEAP (inglés)
-20. Clientes de APS: ayuda con la factura (inglés)
-21. Clientes de SRP: ayuda financiera (inglés)
-22. 211 Arizona: otras ayudas (español)
-23. Llamar al 2-1-1
-24. 1. Dónde refrescarte
-25. El Condado de Maricopa tiene el mapa oficial de sitios de alivio del calor: centros de enfriamiento, centros de respiro y estaciones de hidratación. Su página explica cómo usarlo.
-26. Abrir la página del condado (español)
-27. Bibliotecas públicas de Phoenix (alivio del calor, según la ciudad)
-28. Aviso de la Ciudad de Phoenix, 1 de octubre de 2026 (inglés)
-29. 2. Llama al 211
-30. 211 Arizona te conecta con ayuda local, incluida información sobre el calor. Atiende todos los días de 9 a. m. a 7 p. m., con operadores en español e inglés y, según 211, ayuda en otros idiomas con intérpretes.
-31. Llamar al 877-211-8661 (desde cualquier lugar)
-32. Página de 211 sobre el calor (español)
-33. Si usas el servicio de relevo de Arizona: marca 711 u 800-367-8939 y pide el 877-211-8661.
-34. 3. Señales de alerta
-35. El calor puede enfermar a cualquiera. Esto lo dicen los CDC, copiado sin cambios.
-36. Cita de los Centros para el Control y la Prevención de Enfermedades de EE. UU. (CDC), palabra por palabra y sin cambios
-37. Fuente: los Centros para el Control y la Prevención de Enfermedades de EE. UU. (CDC), https://www.cdc.gov/heat-health/es/about/acerca-del-calor-y-su-salud.html. Material desarrollado por los CDC; información del gobierno de EE. UU., de dominio público. El material está disponible sin costo en el sitio de los CDC. Citarlo o enlazarlo no significa que los CDC, el Departamento de Salud y Servicios Humanos (HHS) o el gobierno de EE. UU. nos respalden ni respalden a otros. Leído el 27 de noviembre de 2026.
-38. Señales de enfermedad por calor, Condado de Maricopa (español)
-39. Página completa de los CDC (español)
-40. El golpe de calor es una emergencia. Este texto oficial de NIOSH (parte de los CDC) está escrito para trabajadores y dice «trabajador». Es el único texto oficial en español sobre golpe de calor que pudimos leer.
-41. Fuente: los Centros para el Control y la Prevención de Enfermedades de EE. UU. (CDC), https://www.cdc.gov/niosh/heat-stress/es/about/enfermedades-relacionadas-con-el-calor.html. Material desarrollado por los CDC; información del gobierno de EE. UU., de dominio público. El material está disponible sin costo en el sitio de los CDC. Citarlo o enlazarlo no significa que los CDC, el Departamento de Salud y Servicios Humanos (HHS) o el gobierno de EE. UU. nos respalden ni respalden a otros. Leído el 27 de noviembre de 2026.
-42. 4. Golpe de calor: llama al 911
-43. Llamar al 911
-44. 5. Más: avisos de calor y ayuda con la luz
-45. El Servicio Meteorológico Nacional publica el riesgo de calor de los próximos 7 días (HeatRisk). El condado enlaza ayuda con facturas de luz y servicios y ayuda para adultos mayores.
-46. HeatRisk: riesgo de calor, 7 días (español)
-47. Servicio Meteorológico Nacional, Phoenix: calor (inglés)
-48. Avisos activos en el área de Phoenix (inglés)
-49. Ayuda con la luz y para adultos mayores, Condado (español)
-50. Imprimir
-51. Imprime esta página para ponerla en el refrigerador o dársela a un vecino. Los enlaces se imprimen completos.
-52. Imprimir esta página
-53. Este sitio no tiene analíticas, cookies ni anuncios y no guarda nada. Está alojado en GitHub Pages, que puede guardar registros estándar de visitas que nosotros no podemos ver. No somos parte del Condado de Maricopa, la Ciudad de Phoenix, 211 Arizona, los CDC ni el Servicio Meteorológico Nacional. No es consejo médico. Emergencia: 911.
-54. Ir al contenido
-55. Hace mucho calor
-56. Dónde refrescarte · Phoenix
+17. Ayuda para pagar la luz
+18. ¿Te llegó un aviso de corte o no puedes pagar la luz? Esto es lo que leímos el 6 de diciembre de 2026. Los montos y las fechas cambian.
+19. LIHEAP: ayuda del gobierno para pagar la luz
+20. LIHEAP es el Programa de Asistencia de Energía para Hogares de Bajos Ingresos. Es para personas con ingresos bajos que tienen dificultad para pagar la energía. En Arizona lo maneja el Departamento de Seguridad Económica (DES).
+21. Cómo solicitar: en línea, por el portal A-to-Z de DES, o con un formulario en papel.
+22. Qué tener a la mano: la página de DES explica qué piden. Léela antes de empezar.
+23. Power AZ, otro programa de DES, se quedó sin fondos: no se aceptan solicitudes de Power AZ presentadas después del 21 de septiembre de 2026. La solicitud de LIHEAP en línea sigue en la página de DES.
+24. Solicitar LIHEAP en la página de DES (inglés)
+25. Llamar al 2-1-1
+26. Si eres cliente de APS
+27. Ayuda de crisis: hasta $1,000 para clientes con una dificultad económica temporal, por medio de organizaciones aliadas.
+28. Programa de Apoyo de Energía: un descuento mensual según los ingresos del hogar, de hasta 25% o 60%.
+29. Acuerdo de pago: más tiempo para pagar un saldo vencido mientras sigues al día con las facturas nuevas.
+30. Si eres cliente de SRP
+31. Plan de pagos o prórroga de la factura: llama al (602) 236-8888 o pídela en tu cuenta en línea de SRP.
+32. Descuento por ingresos: $10 o $35 al mes en la factura de luz, hasta $420 al año, si cumples las reglas de ingresos de SRP.
+33. Consejeros de recursos: te conectan con agencias de la comunidad. Llama pronto, mientras haya fondos, al mismo número.
+34. Safety Net: eliges a una persona a la que avisan si tu factura se vence.
+35. También puedes llamar al 2-1-1 para que te digan qué otras agencias ayudan con la luz.
+36. 1. Dónde refrescarte
+37. El Condado de Maricopa tiene el mapa oficial de sitios de alivio del calor: centros de enfriamiento, centros de respiro y estaciones de hidratación. Su página explica cómo usarlo.
+38. Abrir la página del condado (español)
+39. Bibliotecas públicas de Phoenix (alivio del calor, según la ciudad)
+40. Aviso de la Ciudad de Phoenix, 1 de octubre de 2026 (inglés)
+41. 2. Llama al 211
+42. 211 Arizona te conecta con ayuda local, incluida información sobre el calor. Atiende todos los días de 9 a. m. a 7 p. m., con operadores en español e inglés y, según 211, ayuda en otros idiomas con intérpretes.
+43. Llamar al 877-211-8661 (desde cualquier lugar)
+44. Página de 211 sobre el calor (español)
+45. Si usas el servicio de relevo de Arizona: marca 711 u 800-367-8939 y pide el 877-211-8661.
+46. 3. Señales de alerta
+47. El calor puede enfermar a cualquiera. Esto lo dicen los CDC, copiado sin cambios.
+48. Cita de los Centros para el Control y la Prevención de Enfermedades de EE. UU. (CDC), palabra por palabra y sin cambios
+49. Fuente: los Centros para el Control y la Prevención de Enfermedades de EE. UU. (CDC), https://www.cdc.gov/heat-health/es/about/acerca-del-calor-y-su-salud.html. Material desarrollado por los CDC; información del gobierno de EE. UU., de dominio público. El material está disponible sin costo en el sitio de los CDC. Citarlo o enlazarlo no significa que los CDC, el Departamento de Salud y Servicios Humanos (HHS) o el gobierno de EE. UU. nos respalden ni respalden a otros. Leído el 27 de noviembre de 2026.
+50. Señales de enfermedad por calor, Condado de Maricopa (español)
+51. Página completa de los CDC (español)
+52. El golpe de calor es una emergencia. Este texto oficial de NIOSH (parte de los CDC) está escrito para trabajadores y dice «trabajador». Es el único texto oficial en español sobre golpe de calor que pudimos leer.
+53. Fuente: los Centros para el Control y la Prevención de Enfermedades de EE. UU. (CDC), https://www.cdc.gov/niosh/heat-stress/es/about/enfermedades-relacionadas-con-el-calor.html. Material desarrollado por los CDC; información del gobierno de EE. UU., de dominio público. El material está disponible sin costo en el sitio de los CDC. Citarlo o enlazarlo no significa que los CDC, el Departamento de Salud y Servicios Humanos (HHS) o el gobierno de EE. UU. nos respalden ni respalden a otros. Leído el 27 de noviembre de 2026.
+54. 4. Golpe de calor: llama al 911
+55. Llamar al 911
+56. 5. Más: avisos de calor y ayuda con la luz
+57. El Servicio Meteorológico Nacional publica el riesgo de calor de los próximos 7 días (HeatRisk). El condado enlaza ayuda con facturas de luz y servicios y ayuda para adultos mayores.
+58. HeatRisk: riesgo de calor, 7 días (español)
+59. Servicio Meteorológico Nacional, Phoenix: calor (inglés)
+60. Avisos activos en el área de Phoenix (inglés)
+61. Ayuda con la luz y para adultos mayores, Condado (español)
+62. Imprimir
+63. Imprime esta página para ponerla en el refrigerador o dársela a un vecino. Los enlaces se imprimen completos.
+64. Imprimir esta página
+65. Este sitio no tiene analíticas, cookies ni anuncios y no guarda nada. Está alojado en GitHub Pages, que puede guardar registros estándar de visitas que nosotros no podemos ver. No somos parte del Condado de Maricopa, la Ciudad de Phoenix, 211 Arizona, los CDC ni el Servicio Meteorológico Nacional. No es consejo médico. Emergencia: 911.
+66. Ir al contenido
+67. Hace mucho calor
+68. Dónde refrescarte · Phoenix

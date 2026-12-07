@@ -7,7 +7,7 @@
 - 211 Arizona: dial 2-1-1 or 877-211-8661, daily 9 a.m. to 7 p.m., English and Spanish.
 - Warning signs of heat illness (CDC text, Spanish and English, unchanged) and the heat stroke text with the 911 instruction (NIOSH Spanish, NWS English, unchanged).
 - Heat forecast: NWS Phoenix heat page and HeatRisk.
-- Help with the electric bill: links to the Arizona DES LIHEAP page, APS and SRP assistance pages and 211 Arizona. No amounts or deadlines are repeated; they change, so confirm on the official page (links checked 2026-12-06; the DES page blocks automated checks, so it was not read).
+- Help paying your power bill: our own text on LIHEAP (Arizona DES; one link to the DES application page), that the DES program Power AZ is closed (applications after September 21, 2026 are not accepted), and what APS and SRP offer customers who struggle to pay (read 2026-12-06 from their pages; not linked). Amounts change; see docs/SOURCES.md.
 
 ## Who it is for
 - People in the Phoenix area who need a place to cool off, or who are not sure when heat is an emergency.
