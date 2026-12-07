@@ -2,7 +2,7 @@
 
 A free, ad-free, zero-tracking, Spanish-first page (Spanish and English) for one reason to arrive: "Hace mucho calor: dónde refrescarte y cuándo pedir ayuda." It writes no heat advice of its own. It boosts existing official pages: the Maricopa County heat relief page and map, 211 Arizona, the CDC and National Weather Service heat illness texts (quoted word for word, public domain) and the NWS HeatRisk forecast. Actions: find a cooling place, call 211, know the warning signs, call 911 for heat stroke.
 
-Status: private draft. Not published. Planned address once shipped: https://brianallengit.github.io/calor-ayuda-phx/
+Status: private draft. Not published. Planned address once shipped: https://camino.earth/calor-ayuda-phx/
 
 ## Off season until May 1, 2027
 

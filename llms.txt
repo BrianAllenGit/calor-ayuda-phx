@@ -13,8 +13,8 @@
 - People in the Phoenix area who need a place to cool off, or who are not sure when heat is an emergency.
 
 ## Key links
-- Page: https://brianallengit.github.io/calor-ayuda-phx/
-- English view: https://brianallengit.github.io/calor-ayuda-phx/?lang=en
+- Page: https://camino.earth/calor-ayuda-phx/
+- English view: https://camino.earth/calor-ayuda-phx/?lang=en
 
 ## Sources
 - Maricopa County: Protect yourself from extreme heat in Arizona (Spanish page): https://www.maricopa.gov/3947/Protejase-Del-Calor-Extremo-En-Arizona

@@ -23,7 +23,7 @@ CHECKED = "2026-11-27"
 CHECKED_TXT = {"es": "27 de noviembre de 2026", "en": "November 27, 2026"}
 # Sources read after CHECKED: id -> (iso date, es text, en text)
 CHECKED_LATER = {k: ("2026-12-06", "6 de diciembre de 2026", "December 6, 2026") for k in ("des_liheap", "aps_help", "srp_help", "a211_es_home", "a211_en_home")}
-SITE_URL = "https://brianallengit.github.io/calor-ayuda-phx/"
+SITE_URL = "https://camino.earth/calor-ayuda-phx/"
 NAME = "Calor · Ayuda en Phoenix"
 E = html.escape
 SEASON = "off"
@@ -395,6 +395,7 @@ def page():
 <div class="en wrap" lang="en">
 {en}
 </div>
+<section class="panel no-print" id="mas-ayuda"><div class="es"><h2 id="mas-ayuda-h">Más ayuda</h2><p>Más páginas gratuitas para Phoenix y Arizona.</p><div class="calls"><a class="btn secondary" href="https://camino.earth/">Ayuda en Phoenix: todas las herramientas</a></div></div><div class="en" lang="en"><h2 id="mas-ayuda-h-en">More help</h2><p>More free pages for Phoenix and Arizona.</p><div class="calls"><a class="btn secondary" href="https://camino.earth/en/" lang="en">Help in Phoenix: all the tools</a></div></div></section>
 </main>
 
 <footer>
