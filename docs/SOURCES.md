@@ -29,6 +29,11 @@ Rule: boost existing official pages, write nothing of our own. Only US federal t
 | 18 | NWS HeatRisk (Spanish page) | https://www.wpc.ncep.noaa.gov/heatrisk/esp | LINK ONLY. The English page has an "En español" link to this address. Read the English page: categories 0 to 4 from "little to no risk" to "extreme". The Spanish page itself was not opened. | Link only. Public domain. |
 | 19 | NWS HeatRisk (English page) | https://www.wpc.ncep.noaa.gov/heatrisk/ | LINK ONLY. | Link only. Public domain. |
 | 20 | Arizona Department of Health Services: heat safety | https://www.azdhs.gov/preparedness/epidemiology-disease-control/extreme-weather/heat-safety/index.php | LINK ONLY. Read: it points to cooling centers (heat.azdhs.gov), heat illness data and extreme heat warnings. | Link only. No terms read. |
+| 21 | Arizona DES: Low Income Home Energy Assistance Program (LIHEAP) | https://des.az.gov/LIHEAP | LINK ONLY. des.az.gov answers automated requests (curl, fetch tool) with HTTP 403, so the page could not be read on 2026-12-06. The address was seen in search results as DES's own LIHEAP page. No phone number, amount, income limit or open/closed status is repeated here. A person should open it in a browser. | Link only. |
+| 22 | APS: Get Help Paying Your Energy Bill | https://www.aps.com/assistance | LINK ONLY. HTTP 200 on 2026-12-06; page title "Get Help Paying Your Energy Bill / APS". Nothing else repeated. | Link only. |
+| 23 | SRP: financial assistance | https://www.srpnet.com/customer-service/residential-electric/financial-assistance | LINK ONLY. HTTP 200 on 2026-12-06; page title "SRP financial assistance / SRP". Address taken from the SRP home page. Nothing else repeated. | Link only. |
+| 24 | 211 Arizona (Spanish version) | https://es.211arizona.org/ | LINK ONLY. HTTP 200 on 2026-12-06. | Link only. |
+| 25 | 211 Arizona | https://211arizona.org/ | LINK ONLY. HTTP 200 on 2026-12-06. | Link only. |
 
 ## Quotes (4)
 

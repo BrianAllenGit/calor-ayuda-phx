@@ -21,6 +21,8 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKED = "2026-11-27"
 CHECKED_TXT = {"es": "27 de noviembre de 2026", "en": "November 27, 2026"}
+# Sources read after CHECKED: id -> (iso date, es text, en text)
+CHECKED_LATER = {k: ("2026-12-06", "6 de diciembre de 2026", "December 6, 2026") for k in ("des_liheap", "aps_help", "srp_help", "a211_es_home", "a211_en_home")}
 SITE_URL = "https://brianallengit.github.io/calor-ayuda-phx/"
 NAME = "Calor · Ayuda en Phoenix"
 E = html.escape
@@ -42,6 +44,11 @@ COUNTY_ILL_ES = "https://www.maricopa.gov/3949/Enfermedades-Relacionadas-al-Calo
 COUNTY_ILL_EN = "https://www.maricopa.gov/2457/Signs-of-Heat-Illness"
 COUNTY_HELP_ES = "https://www.maricopa.gov/3958/Recursos-a-Su-Alcance"
 COUNTY_HELP_EN = "https://www.maricopa.gov/2462/Energy-Assistance-Help-for-Seniors"
+DES_LIHEAP = "https://des.az.gov/LIHEAP"
+APS_HELP = "https://www.aps.com/assistance"
+SRP_HELP = "https://www.srpnet.com/customer-service/residential-electric/financial-assistance"
+A211_ES_HOME = "https://es.211arizona.org/"
+A211_EN_HOME = "https://211arizona.org/"
 PHX_HEAT = "https://www.phoenix.gov/administration/departments/heat.html"
 PHX_NEWS = "https://www.phoenix.gov/newsroom/heat-news.html"
 PHX_LIB = "https://www.phoenixpubliclibrary.org/"
@@ -108,6 +115,18 @@ SOURCES = {
               "LINK ONLY. Read: it points to cooling centers (heat.azdhs.gov), heat illness data and extreme heat warnings.", "Link only. No terms read."),
 }
 
+SOURCES.update({
+    "des_liheap": ("https://des.az.gov/LIHEAP", "DES de Arizona: Programa de Asistencia de Energía para Hogares de Bajos Ingresos, LIHEAP (inglés)", "Arizona DES: Low Income Home Energy Assistance Program (LIHEAP)",
+                   "LINK ONLY. des.az.gov answers automated requests (curl, fetch tool) with HTTP 403, so the page could not be read on 2026-12-06. The address was seen in search results as DES's own LIHEAP page. "
+                   "No phone number, amount, income limit or open/closed status is repeated here. A person should open it in a browser.", "Link only."),
+    "aps_help": ("https://www.aps.com/assistance", "APS: ayuda para pagar la factura de energía (inglés)", "APS: Get Help Paying Your Energy Bill",
+                 "LINK ONLY. HTTP 200 on 2026-12-06; page title \"Get Help Paying Your Energy Bill | APS\". Nothing else repeated.", "Link only."),
+    "srp_help": ("https://www.srpnet.com/customer-service/residential-electric/financial-assistance", "SRP: ayuda financiera (inglés)", "SRP: financial assistance",
+                 "LINK ONLY. HTTP 200 on 2026-12-06; page title \"SRP financial assistance | SRP\". Address taken from the SRP home page. Nothing else repeated.", "Link only."),
+    "a211_es_home": ("https://es.211arizona.org/", "211 Arizona (español)", "211 Arizona (Spanish version)", "LINK ONLY. HTTP 200 on 2026-12-06.", "Link only."),
+    "a211_en_home": ("https://211arizona.org/", "211 Arizona", "211 Arizona", "LINK ONLY. HTTP 200 on 2026-12-06.", "Link only."),
+})
+
 SOURCE_ORDER = ["county_es", "county_en", "hrn_map", "phx_news", "phx_heat", "a211_es", "cdc_es", "cdc_en", "niosh_es", "nws_ill", "nws_phx", "heatrisk_es"]
 
 with open(os.path.join(ROOT, "tools", "quotes.json"), encoding="utf-8") as _f:
@@ -170,7 +189,8 @@ def sources(lang, ids):
     li = []
     for i in ids:
         url, es, en, _f, _t = SOURCES[i]
-        li.append('<li>%s <span class="chk">(%s <time datetime="%s">%s</time>)</span></li>' % (ext(url, E(es if lang == "es" else en)), chk, CHECKED, CHECKED_TXT[lang]))
+        iso, d_es, d_en = CHECKED_LATER.get(i, (CHECKED, CHECKED_TXT["es"], CHECKED_TXT["en"]))
+        li.append('<li>%s <span class="chk">(%s <time datetime="%s">%s</time>)</span></li>' % (ext(url, E(es if lang == "es" else en)), chk, iso, d_es if lang == "es" else d_en))
     return '<div class="src"><h3>%s</h3><ul>%s</ul></div>' % (head, "".join(li))
 
 
@@ -210,7 +230,21 @@ def body(lang):
         E(L("Ir a una sección", "Jump to a section")), E(L("¿Qué necesitas?", "What do you need?")),
         "".join('<li><a class="btn secondary" href="#%s-%s">%s</a></li>' % (p, k, E(t)) for k, t in [
             ("fresco", L("Dónde refrescarme", "Where to cool off")), ("211", L("Llamar al 211", "Call 211")),
-            ("senales", L("Señales de alerta", "Warning signs")), ("911", L("Golpe de calor: 911", "Heat stroke: 911"))])))
+            ("senales", L("Señales de alerta", "Warning signs")), ("911", L("Golpe de calor: 911", "Heat stroke: 911")),
+            ("luz", L("Ayuda con la factura de luz", "Help with the electric bill"))])))
+    # electric bill help (link only)
+    luz = '<section class="panel card" id="%s-luz" tabindex="-1" aria-labelledby="%s-luz-h"><h2 id="%s-luz-h">%s</h2><p>%s</p><div class="calls">%s%s%s%s%s</div>%s</section>' % (
+        p, p, p, E(L("Ayuda con la factura de luz", "Help with the electric bill")),
+        E(L("¿Te llegó un aviso de corte o no puedes pagar la luz? Pide ayuda en Arizona con estos enlaces oficiales. Los montos y las fechas cambian: confirma en DES si el programa está aceptando solicitudes.",
+            "Got a shutoff notice or cannot pay the electric bill? Ask for help in Arizona through these official links. Amounts and dates change: confirm on the DES page whether the program is taking applications.")),
+        btn(DES_LIHEAP, L("Solicitar ayuda con la luz: DES, LIHEAP (inglés)", "Apply for utility assistance: DES LIHEAP"), "primary", "en" if es else None),
+        btn(APS_HELP, L("Clientes de APS: ayuda con la factura (inglés)", "APS customers: help with your bill"), "secondary", "en" if es else None),
+        btn(SRP_HELP, L("Clientes de SRP: ayuda financiera (inglés)", "SRP customers: financial assistance"), "secondary", "en" if es else None),
+        btn(A211_ES_HOME if es else A211_EN_HOME, L("211 Arizona: otras ayudas (español)", "211 Arizona: other help"), "secondary"),
+        tel("211", L("Llamar al 2-1-1", "Call 2-1-1"), "call"),
+        sources(lang, ["des_liheap", "aps_help", "srp_help", "a211_es_home" if es else "a211_en_home"]))
+    if OFF:
+        out.append(luz)
     # 1. cooling
     out.append('<section class="panel card" id="%s-fresco" tabindex="-1" aria-labelledby="%s-fresco-h"><h2 id="%s-fresco-h">%s</h2><p>%s</p><div class="calls">%s%s%s%s</div>%s</section>' % (
         p, p, p, E(L("1. Dónde refrescarte", "1. Where to cool off")),
@@ -263,6 +297,8 @@ def body(lang):
         btn(NWS_HAZ, L("Avisos activos en el área de Phoenix (inglés)", "Active alerts for the Phoenix area"), "secondary", "en" if es else None),
         btn(COUNTY_HELP_ES if es else COUNTY_HELP_EN, L("Ayuda con la luz y para adultos mayores, Condado (español)", "Help with energy bills and seniors, County"), "secondary"),
         sources(lang, ["nws_phx", "heatrisk_es" if es else "heatrisk_en", "county_help"])))
+    if not OFF:
+        out.append(luz)
     out.append('<section class="panel no-print" aria-labelledby="%s-print-h"><h2 id="%s-print-h">%s</h2><p>%s</p><button type="button" class="btn secondary js-print">%s</button></section>' % (
         p, p, E(L("Imprimir", "Print")),
         E(L("Imprime esta página para ponerla en el refrigerador o dársela a un vecino. Los enlaces se imprimen completos.", "Print this page for the fridge or to give to a neighbor. Links print in full.")),
@@ -383,6 +419,7 @@ def llms():
 - 211 Arizona: dial 2-1-1 or 877-211-8661, daily 9 a.m. to 7 p.m., English and Spanish.
 - Warning signs of heat illness (CDC text, Spanish and English, unchanged) and the heat stroke text with the 911 instruction (NIOSH Spanish, NWS English, unchanged).
 - Heat forecast: NWS Phoenix heat page and HeatRisk.
+- Help with the electric bill: links to the Arizona DES LIHEAP page, APS and SRP assistance pages and 211 Arizona. No amounts or deadlines are repeated; they change, so confirm on the official page (links checked 2026-12-06; the DES page blocks automated checks, so it was not read).
 
 ## Who it is for
 - People in the Phoenix area who need a place to cool off, or who are not sure when heat is an emergency.
